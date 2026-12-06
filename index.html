@@ -215,13 +215,13 @@ footer{background:var(--ink);color:var(--dim);padding:24px max(5vw,16px);font-si
   </div>
 </section>
 
-<section class="tour" id="work" aria-label="Featured project: ModDesk">
-  <div class="pin" id="pin">
+<section class="tour" id="work" aria-label="Project: ModDesk">
+  <div class="pin">
     <div class="head">
-      <div><span class="lbl">Featured project</span><h2>ModDesk</h2></div>
-      <div class="prog" aria-hidden="true"><i id="pbar"></i></div>
+      <div><span class="lbl">Project</span><h2>ModDesk</h2></div>
+      <div class="prog" aria-hidden="true"><i></i></div>
     </div>
-    <div class="track" id="trk">
+    <div class="track">
       <div class="panel txt">
         <h3>An AI moderator with a human in the loop.</h3>
         <p>A content moderation platform for online communities. A machine learning model screens every post, clear cases are handled automatically, and moderators review the uncertain ones. Their decisions retrain the model, which only goes live if it beats the current one.</p>
@@ -230,7 +230,7 @@ footer{background:var(--ink);color:var(--dim);padding:24px max(5vw,16px);font-si
       <div class="panel"><img src="img/moddesk-dashboard.png" alt="ModDesk dashboard showing posts screened, removal rate and review queue" width="1400" height="961" loading="lazy"><span class="cap">The dashboard</span></div>
       <div class="panel txt dk">
         <h3>By the numbers</h3>
-        <div class="stats" id="stats">
+        <div class="stats">
           <div><b data-n="98.2" data-s="%">98.2%</b><span>of automatic removals are correct</span></div>
           <div><b data-n="94.2" data-s="%">94.2%</b><span>of harmful posts caught</span></div>
           <div><b data-n="10.9" data-s="%">10.9%</b><span>of posts need a human</span></div>
@@ -266,6 +266,44 @@ footer{background:var(--ink);color:var(--dim);padding:24px max(5vw,16px);font-si
         <div class="o p"><div class="wire"><i></i><i></i><i></i></div><div class="node"><span>Published<small>straight away</small></span><b>75.1%</b></div></div>
         <div class="o r"><div class="wire"><i></i><i></i><i></i></div><div class="node"><span>Human review<small>moderator decides</small></span><b>10.9%</b></div></div>
         <div class="o x"><div class="wire"><i></i><i></i><i></i></div><div class="node"><span>Auto-removed<small>98.2% correct</small></span><b>14.0%</b></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="tour" id="opspulse" aria-label="Project: OpsPulse">
+  <div class="pin">
+    <div class="head">
+      <div><span class="lbl">Project</span><h2>OpsPulse</h2></div>
+      <div class="prog" aria-hidden="true"><i></i></div>
+    </div>
+    <div class="track">
+      <div class="panel txt">
+        <h3>Spots problems in live systems and pages the right person.</h3>
+        <p>An anomaly detection and incident response platform for anything that reports metrics, from servers to water pumps. Each machine gets its own detector, related alerts are grouped into one incident, and whoever is on call gets paged. When engineers mark a false alarm, the detectors learn from it.</p>
+        <div class="btns"><a class="btn" href="https://opspulse-8mb9.onrender.com" target="_blank" rel="noopener" data-cursor="Open">Try the live demo</a><a class="btn ghost" href="https://github.com/Shashwat-tank/opspulse" target="_blank" rel="noopener" data-cursor="Code">See the code</a></div>
+      </div>
+      <div class="panel"><img src="img/opspulse-overview.png" alt="OpsPulse overview showing active incidents, time to acknowledge and an alerts chart" width="1400" height="875" loading="lazy"><span class="cap">The overview</span></div>
+      <div class="panel txt dk">
+        <h3>By the numbers</h3>
+        <div class="stats">
+          <div><b data-n="2" data-s="x">2x</b><span>more server incidents caught than simple thresholds</span></div>
+          <div><b data-n="94.1" data-s="%">94.1%</b><span>of pump alerts were real problems</span></div>
+          <div><b data-n="80.4" data-s="%">80.4%</b><span>of root-cause metrics shown in the top hints</span></div>
+          <div><b data-n="23" data-s="">23</b><span>automated tests</span></div>
+        </div>
+        <p style="color:#9a9a9a;font-size:14px">Measured on held-out data from 20 servers and 18 pump runs, two public datasets.</p>
+      </div>
+      <div class="panel"><img src="img/opspulse-incident.png" alt="OpsPulse incident page with anomaly score charts, likely cause and a response timeline" width="1400" height="875" loading="lazy"><span class="cap">An incident, with its likely cause</span></div>
+      <div class="panel txt dk">
+        <h3>Under the hood</h3>
+        <ul>
+          <li>Scores each batch of incoming readings in about 17 ms</li>
+          <li>Learns how metrics move together, so it catches problems a single threshold misses</li>
+          <li>Pages a backup engineer if nobody responds within 5 minutes</li>
+          <li>A/B tests detector changes on past data before they go live</li>
+        </ul>
+        <div class="chips"><span>Python</span><span>FastAPI</span><span>PostgreSQL</span><span>scikit-learn</span><span>pandas</span><span>React</span><span>TypeScript</span><span>Prometheus</span><span>Docker</span></div>
       </div>
     </div>
   </div>
@@ -379,19 +417,19 @@ const lw=[...lit.children];
 const litUpdate=()=>{const r=lit.getBoundingClientRect(),k=Math.min(1,Math.max(0,(innerHeight*0.85-r.top)/(r.height+innerHeight*0.35)));const n=Math.round(k*lw.length);lw.forEach((s,i)=>s.classList.toggle("on",still||i<n))};
 
 /* pinned sideways tour */
-const tour=document.getElementById("work"),trk=document.getElementById("trk"),pbar=document.getElementById("pbar");
-const sizeTour=()=>{if(narrow()){tour.style.height="";trk.style.transform="";return}const extra=Math.max(0,trk.scrollWidth-innerWidth);tour.style.height=(innerHeight+extra)+"px"};
-const tourUpdate=()=>{if(narrow())return;const r=tour.getBoundingClientRect(),extra=Math.max(0,trk.scrollWidth-innerWidth),k=Math.min(1,Math.max(0,-r.top/Math.max(1,r.height-innerHeight)));trk.style.transform=`translateX(${-k*extra}px)`;pbar.style.width=(k*100)+"%"};
+const tours=[...document.querySelectorAll(".tour")].map(el=>({el,trk:el.querySelector(".track"),bar:el.querySelector(".prog i")}));
+const sizeTour=()=>tours.forEach(({el,trk})=>{if(narrow()){el.style.height="";trk.style.transform="";return}const extra=Math.max(0,trk.scrollWidth-innerWidth);el.style.height=(innerHeight+extra)+"px"});
+const tourUpdate=()=>{if(narrow())return;tours.forEach(({el,trk,bar})=>{const r=el.getBoundingClientRect(),extra=Math.max(0,trk.scrollWidth-innerWidth),k=Math.min(1,Math.max(0,-r.top/Math.max(1,r.height-innerHeight)));trk.style.transform=`translateX(${-k*extra}px)`;bar.style.width=(k*100)+"%"})};
 const onScroll=()=>{litUpdate();tourUpdate()};
 addEventListener("scroll",onScroll,{passive:true});
 const rt2=new ResizeObserver(()=>{sizeTour();onScroll()});rt2.observe(document.body);
 sizeTour();onScroll();
 
 /* count up when the stats panel comes into view */
-if(!still){const so=new IntersectionObserver(es=>{if(!es[0].isIntersecting)return;so.disconnect();
-  document.querySelectorAll("#stats b").forEach(b=>{const n=+b.dataset.n,s=b.dataset.s,dec=b.dataset.n.includes(".")?1:0,t0=performance.now();
+if(!still){document.querySelectorAll(".stats").forEach(box=>{const so=new IntersectionObserver(es=>{if(!es[0].isIntersecting)return;so.disconnect();
+  box.querySelectorAll("b").forEach(b=>{const n=+b.dataset.n,s=b.dataset.s,dec=b.dataset.n.includes(".")?1:0,t0=performance.now();
   const st=t=>{const k=Math.min(1,(t-t0)/1200);b.textContent=(n*(1-Math.pow(1-k,3))).toFixed(dec)+s;if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st)})},{threshold:.5});
-  so.observe(document.getElementById("stats"))}
+  so.observe(box)})}
 
 /* bouncy letters */
 const lt=document.getElementById("lt");lt.innerHTML=[...lt.textContent].map(c=>c===" "?"<span>&nbsp;</span>":`<span aria-hidden="true">${c}</span>`).join("");
