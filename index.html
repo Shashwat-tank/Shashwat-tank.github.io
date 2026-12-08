@@ -309,6 +309,44 @@ footer{background:var(--ink);color:var(--dim);padding:24px max(5vw,16px);font-si
   </div>
 </section>
 
+<section class="tour" id="jobradar" aria-label="Project: JobRadar">
+  <div class="pin">
+    <div class="head">
+      <div><span class="lbl">Project</span><h2>JobRadar</h2></div>
+      <div class="prog" aria-hidden="true"><i></i></div>
+    </div>
+    <div class="track">
+      <div class="panel txt">
+        <h3>Shows what Canadian tech employers are hiring for, and how your resume fits.</h3>
+        <p>Every day a pipeline pulls real job postings from the career pages of 45 companies, plus remote job boards, and finds the skills each one asks for. The dashboard shows which skills are in demand, how that is changing, and what they pay. Paste a resume and machine learning ranks the jobs that fit you best and the skills that would open up the most new ones.</p>
+        <div class="btns"><a class="btn" href="https://jobradar-self.vercel.app" target="_blank" rel="noopener" data-cursor="Open">Try the live demo</a><a class="btn ghost" href="https://github.com/Shashwat-tank/jobradar" target="_blank" rel="noopener" data-cursor="Code">See the code</a></div>
+      </div>
+      <div class="panel"><img src="img/jobradar-dashboard.png" alt="JobRadar dashboard showing job counts, the most requested skills and where the jobs are" width="1400" height="875" loading="lazy"><span class="cap">The market dashboard</span></div>
+      <div class="panel txt dk">
+        <h3>By the numbers</h3>
+        <div class="stats">
+          <div><b data-n="800" data-s="+">800+</b><span>real job postings tracked, refreshed daily</span></div>
+          <div><b data-n="82" data-s="">82</b><span>companies hiring in Canada</span></div>
+          <div><b data-n="17" data-s="%">17%</b><span>lower error than a simple guess on salary predictions</span></div>
+          <div><b data-n="26" data-s="">26</b><span>automated tests</span></div>
+        </div>
+        <p style="color:#9a9a9a;font-size:14px">Salary model tested on held-out postings that list pay in Canadian dollars.</p>
+      </div>
+      <div class="panel"><img src="img/jobradar-match.png" alt="JobRadar resume match page ranking jobs by fit and listing the skills found in a resume" width="1400" height="875" loading="lazy"><span class="cap">Matching a resume to real jobs</span></div>
+      <div class="panel txt dk">
+        <h3>Under the hood</h3>
+        <ul>
+          <li>A scheduled GitHub Actions job collects, cleans and de-duplicates postings every morning</li>
+          <li>Resume matching blends TF-IDF text similarity with skill coverage</li>
+          <li>A regression model predicts salary from skills, seniority and location, and retrains after each refresh</li>
+          <li>Runs on free cloud tiers: Vercel, Render and a Neon Postgres database</li>
+        </ul>
+        <div class="chips"><span>Python</span><span>FastAPI</span><span>PostgreSQL</span><span>scikit-learn</span><span>pandas</span><span>Next.js</span><span>TypeScript</span><span>Docker</span><span>GitHub Actions</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="contact pad" id="contact">
   <div class="wrap">
     <h2 id="lt" aria-label="Let's talk.">Let's talk.</h2>
