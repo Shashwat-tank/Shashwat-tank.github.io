@@ -385,6 +385,43 @@ footer{background:var(--ink);color:var(--dim);padding:24px max(5vw,16px);font-si
   </div>
 </section>
 
+<section class="tour" id="slotbook" aria-label="Project: SlotBook">
+  <div class="pin">
+    <div class="head">
+      <div><span class="lbl">Project</span><h2>SlotBook</h2></div>
+      <div class="prog" aria-hidden="true"><i></i></div>
+    </div>
+    <div class="track">
+      <div class="panel txt">
+        <h3>Appointment booking that can never double-book.</h3>
+        <p>A booking system for clinics and studios, written in C# with ASP.NET Core. Clients pick a service and see live open times worked out from each staff member's hours, time off and existing bookings. When a day is full they can join a waitlist, and if someone cancels, the spot is held for the person who has waited longest. Confirmation and reminder emails go out from a background worker, and admins get a dashboard of bookings, no-shows and revenue.</p>
+        <div class="btns"><a class="btn" href="https://slotbook-74wz.onrender.com" target="_blank" rel="noopener" data-cursor="Open">Try the live demo</a><a class="btn ghost" href="https://github.com/Shashwat-tank/slotbook" target="_blank" rel="noopener" data-cursor="Code">See the code</a></div>
+      </div>
+      <div class="panel"><img src="img/slotbook-booking.png" alt="SlotBook booking page with a row of days and a grid of open appointment times by staff member" width="1400" height="875" loading="lazy"><span class="cap">Live open times</span></div>
+      <div class="panel txt dk">
+        <h3>By the numbers</h3>
+        <div class="stats">
+          <div><b data-n="1" data-s="">1</b><span>booking made when 10 people grab the same slot at once, the rest are told it's taken</span></div>
+          <div><b data-n="30" data-s=" min">30 min</b><span>hold on a freed slot for the next person on the waitlist</span></div>
+          <div><b data-n="5" data-s="">5</b><span>tries for each email, with growing waits between them</span></div>
+          <div><b data-n="44" data-s="">44</b><span>automated tests, run against a real Postgres database</span></div>
+        </div>
+      </div>
+      <div class="panel"><img src="img/slotbook-dashboard.png" alt="SlotBook admin dashboard with bookings, utilization, no-show rate, revenue, a bookings-per-day chart and an email outbox" width="1400" height="875" loading="lazy"><span class="cap">The admin dashboard</span></div>
+      <div class="panel txt dk">
+        <h3>Under the hood</h3>
+        <ul>
+          <li>A Postgres exclusion constraint makes overlapping bookings impossible, even under concurrent requests</li>
+          <li>The scheduling engine is plain C# with its own unit tests, including daylight saving changes</li>
+          <li>Emails are saved in the same transaction as the booking, then sent by a background worker with retries</li>
+          <li>JWT sign-in with client, staff and admin roles, rate limiting and OpenAPI docs</li>
+        </ul>
+        <div class="chips"><span>C#</span><span>.NET 10</span><span>ASP.NET Core</span><span>EF Core</span><span>PostgreSQL</span><span>Docker</span><span>GitHub Actions</span><span>Render</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="contact pad" id="contact">
   <div class="wrap">
     <h2 id="lt" aria-label="Let's talk.">Let's talk.</h2>
@@ -420,7 +457,7 @@ if(still){load.style.display="none";copy.classList.add("in")}
 else{const t0=performance.now();const tick=t=>{const k=Math.min(1,(t-t0)/1100);ln.textContent=Math.round(100*(1-Math.pow(1-k,2)));if(k<1)requestAnimationFrame(tick);else setTimeout(reveal,150)};requestAnimationFrame(tick)}
 
 /* tickers that react to scroll speed */
-const SK=["Python","Go","React","TypeScript","FastAPI","PostgreSQL","Machine learning","Docker","GitHub Actions"];
+const SK=["Python","Go","C#","React","TypeScript","FastAPI","PostgreSQL","Machine learning","Docker","GitHub Actions"];
 const ra=document.getElementById("ra"),rb=document.getElementById("rb");
 ra.innerHTML=[...SK,...SK].map(s=>`<span>${s}</span>`).join("");
 rb.innerHTML=[...SK.slice().reverse(),...SK.slice().reverse()].map(s=>`<span>${s}</span>`).join("");
