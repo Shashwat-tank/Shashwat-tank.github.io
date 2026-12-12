@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Shashwat Tank</title>
+<meta name="claude:search" content="Portfolio website of a software developer, with an orange animated hero, a scrolling skills ticker and sideways-scrolling project tours. Each project shows screenshots, key numbers and links to a live demo and its code. A personal developer site.">
 <meta name="description" content="Shashwat Tank, final-year computer science student at the University of Calgary (graduating April 2027) building full-stack apps and machine learning tools. Looking for new grad roles and open to any position.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -347,6 +348,43 @@ footer{background:var(--ink);color:var(--dim);padding:24px max(5vw,16px);font-si
   </div>
 </section>
 
+<section class="tour" id="hookpost" aria-label="Project: Hookpost">
+  <div class="pin">
+    <div class="head">
+      <div><span class="lbl">Project</span><h2>Hookpost</h2></div>
+      <div class="prog" aria-hidden="true"><i></i></div>
+    </div>
+    <div class="track">
+      <div class="panel txt">
+        <h3>Delivers webhooks reliably, the way payment platforms do.</h3>
+        <p>When something happens in an app, like an order getting paid, Hookpost sends that event to every customer URL that asked for it. Each request is signed so the receiver can tell it is genuine. Failed deliveries are retried with growing waits, and every attempt is logged. Endpoints that keep failing are switched off automatically, so they don't get hammered. Written in Go, with a live dashboard where you can send events and watch the retries happen.</p>
+        <div class="btns"><a class="btn" href="https://hookpost.onrender.com" target="_blank" rel="noopener" data-cursor="Open">Try the live demo</a><a class="btn ghost" href="https://github.com/Shashwat-tank/Hookpost" target="_blank" rel="noopener" data-cursor="Code">See the code</a></div>
+      </div>
+      <div class="panel"><img src="img/hookpost-dashboard.png" alt="Hookpost dashboard with delivery stats, three demo endpoints and their health, and a list of recent deliveries" width="1400" height="875" loading="lazy"><span class="cap">The delivery dashboard</span></div>
+      <div class="panel txt dk">
+        <h3>By the numbers</h3>
+        <div class="stats">
+          <div><b data-n="0" data-s="">0</b><span>duplicate sends when 4 workers race over the same 60 deliveries</span></div>
+          <div><b data-n="8" data-s="">8</b><span>retries per delivery, each wait about twice as long as the last</span></div>
+          <div><b data-n="24" data-s="h">24h</b><span>overlap when a signing secret is rotated, so receivers never break</span></div>
+          <div><b data-n="25" data-s="">25</b><span>automated tests, run against a real Postgres database</span></div>
+        </div>
+      </div>
+      <div class="panel"><img src="img/hookpost-delivery.png" alt="Hookpost delivery detail showing a failed first attempt, a successful retry and the event's data" width="1400" height="875" loading="lazy"><span class="cap">One delivery: a failed try, then a retry that worked</span></div>
+      <div class="panel txt dk">
+        <h3>Under the hood</h3>
+        <ul>
+          <li>Each event and its deliveries are saved in one database transaction, so an accepted event is never lost</li>
+          <li>Any number of workers can share the queue safely, using Postgres row locks</li>
+          <li>Requests are signed with HMAC-SHA256 and timestamped to stop replays</li>
+          <li>Idempotency keys make API retries safe, and calls to private network addresses are blocked</li>
+        </ul>
+        <div class="chips"><span>Go</span><span>PostgreSQL</span><span>REST API</span><span>Docker</span><span>GitHub Actions</span><span>Render</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="contact pad" id="contact">
   <div class="wrap">
     <h2 id="lt" aria-label="Let's talk.">Let's talk.</h2>
@@ -382,7 +420,7 @@ if(still){load.style.display="none";copy.classList.add("in")}
 else{const t0=performance.now();const tick=t=>{const k=Math.min(1,(t-t0)/1100);ln.textContent=Math.round(100*(1-Math.pow(1-k,2)));if(k<1)requestAnimationFrame(tick);else setTimeout(reveal,150)};requestAnimationFrame(tick)}
 
 /* tickers that react to scroll speed */
-const SK=["Python","React","TypeScript","FastAPI","PostgreSQL","Machine learning","Docker","GitHub Actions"];
+const SK=["Python","Go","React","TypeScript","FastAPI","PostgreSQL","Machine learning","Docker","GitHub Actions"];
 const ra=document.getElementById("ra"),rb=document.getElementById("rb");
 ra.innerHTML=[...SK,...SK].map(s=>`<span>${s}</span>`).join("");
 rb.innerHTML=[...SK.slice().reverse(),...SK.slice().reverse()].map(s=>`<span>${s}</span>`).join("");
